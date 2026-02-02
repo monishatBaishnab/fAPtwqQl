@@ -1,6 +1,6 @@
 import { Button } from '@/components/shadcn/button';
 import { EMPTY_CONTENT } from '@/data/empty';
-import { AlertCircle, Clock, Film, Heart, Search } from 'lucide-react';
+import { AlertCircle, Clock, Film, Grid3X3, Heart, Search } from 'lucide-react';
 import Link from 'next/link';
 
 const icons = {
@@ -9,6 +9,7 @@ const icons = {
   recentlyViewed: Clock,
   search: Search,
   error: AlertCircle,
+  genres: Grid3X3,
 };
 
 type Props = {
@@ -19,6 +20,8 @@ type Props = {
   actionHref?: string;
 };
 
+type Key = keyof typeof EMPTY_CONTENT;
+
 export default function EmptyState({
   title,
   actionHref,
@@ -27,12 +30,12 @@ export default function EmptyState({
   type = 'movie',
 }: Props) {
   const Icon = icons[type] || Film;
-  const content = EMPTY_CONTENT?.[type] || EMPTY_CONTENT.movie;
+  const content = EMPTY_CONTENT?.[type as Key] || EMPTY_CONTENT.movie;
 
   return (
     <div className="flex flex-col items-center justify-center py-16 px-4">
-      <div className="w-20 h-20 rounded-full bg-slate-800 flex items-center justify-center mb-6">
-        <Icon className="w-10 h-10 text-slate-500" />
+      <div className="w-20 h-20 rounded-full bg-primary-500/20 flex items-center justify-center mb-6">
+        <Icon className="w-10 h-10 text-primary-500" />
       </div>
       <h3 className="text-xl font-semibold text-white mb-2 text-center">
         {title || content.title}
@@ -42,7 +45,7 @@ export default function EmptyState({
       </p>
       {actionLabel && actionHref && (
         <Link href={actionHref}>
-          <Button className="bg-purple-600 hover:bg-purple-700">
+          <Button className="bg-primary-500/80 hover:bg-primary-600 cursor-pointer">
             {actionLabel}
           </Button>
         </Link>

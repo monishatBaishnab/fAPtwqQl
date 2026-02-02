@@ -3,9 +3,9 @@ import Navigation from '../../components/sheared/Navigation';
 
 const HomeLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <main className='bg-slate-900 pt-[65px] text-white'>
+    <main className="bg-slate-900 pt-[65px] text-white">
       <Navigation />
-      {children}
+      <div className="min-h-[calc(100vh-306px)] md:min-h-[calc(100vh-162px)]">{children}</div>
       <Footer />
     </main>
   );

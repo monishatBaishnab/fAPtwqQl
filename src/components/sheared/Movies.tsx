@@ -25,7 +25,7 @@ export default function Movies({ title, genreId, showViewAll = true }: Props) {
   if (!SEARCH_MOVIES || SEARCH_MOVIES.length === 0) return null;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative group/row">
+    <div className="container relative group/row">
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-xl md:text-2xl font-bold text-white">{title}</h2>
         {showViewAll && genreId && (

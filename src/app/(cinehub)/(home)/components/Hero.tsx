@@ -18,7 +18,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-transparent to-slate-900/50" />
 
       {/* Content */}
-      <div className="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end pb-16">
+      <div className="relative z-10 h-full container flex items-end pb-16">
         <div className="max-w-2xl space-y-4">
           <div className="flex items-center gap-3 text-sm">
             <span className="px-3 py-1 rounded-full bg-primary-500/80 text-white font-medium">
