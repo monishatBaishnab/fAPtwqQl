@@ -32,9 +32,13 @@ const MovieDetailsContent = async ({ params }: DynamicRouteParams) => {
                 alt={movie.title}
                 width={342}
                 height={513}
-                src={`${TMDB_IMAGE_URL}/w500${movie.poster_path}`}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 priority
+                src={
+                  movie.poster_path
+                    ? `${TMDB_IMAGE_URL}/w342${movie.poster_path}`
+                    : '/movie-src-placeholder.jpg'
+                }
               />
             </div>
           </div>

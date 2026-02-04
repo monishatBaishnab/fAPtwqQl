@@ -1,30 +1,42 @@
-'use-client';
-
+'use client';
+import { TMDB_IMAGE_URL } from '@/config';
 import { cn } from '@/lib/utils';
+import { IMovie } from '@/types/movie';
 import { Heart, Star } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 
-export default function MovieCard() {
+type Props = {
+  movie: IMovie;
+};
+
+export default function MovieCard({ movie }: Props) {
   const [isInWatchLater] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
 
   return (
     <Link
-      href="/"
+      href={`/movies/${movie.id}`}
       className="group relative block"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       <div className="relative aspect-2/3 rounded-xl overflow-hidden bg-slate-800 shadow-lg transition-all duration-300 group-hover:scale-[1.02]">
         <Image
-          alt=""
+          alt={movie.title}
           width={342}
           height={513}
-          src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&h=750&fit=crop"
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
           loading="lazy"
+          src={
+            movie.poster_path
+              ? `${TMDB_IMAGE_URL}/w342${movie.poster_path}`
+              : '/movie-src-placeholder.jpg'
+          }
+          onError={(e) => {
+            e.currentTarget.src = `/movie-src-placeholder.jpg`;
+          }}
         />
 
         {/* Gradient Overlay */}
@@ -52,16 +64,20 @@ export default function MovieCard() {
         <div className="absolute top-3 left-3 flex items-center gap-1 px-2 py-1 rounded-full bg-black/60 backdrop-blur-sm">
           <Star className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400" />
           <span className="text-xs font-semibold text-white">
-            {(8.6)?.toFixed(1) || 'N/A'}
+            {movie.vote_average?.toFixed(1) || 'N/A'}
           </span>
         </div>
 
         {/* Movie Info */}
         <div className="absolute bottom-0 left-0 right-0 p-4">
           <h3 className="font-semibold text-white text-sm md:text-base line-clamp-2 mb-1 group-hover:text-primary-300 transition-colors">
-            {'Interstellar'}
+            {movie.title}
           </h3>
-          <p className="text-xs text-slate-400">{2014}</p>
+          <p className="text-xs text-slate-400">
+            {movie.release_date
+              ? new Date(movie.release_date).getFullYear()
+              : 'N/A'}
+          </p>
         </div>
       </div>
     </Link>

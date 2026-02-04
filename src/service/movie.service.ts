@@ -1,4 +1,5 @@
 import axios from '@/lib/axios';
+import { DynamicRouteParams } from '@/types/global';
 import { IGenre, IMovie, IMovieDetails } from '@/types/movie';
 
 export const getGenres = async (): Promise<IGenre[]> => {
@@ -8,6 +9,18 @@ export const getGenres = async (): Promise<IGenre[]> => {
 
 export const getTopRatedMovies = async (): Promise<IMovie[]> => {
   const res = await axios.get('/movie/top_rated');
+  return res.data.results;
+};
+
+export const getMoviesByGenre = async (genreId: number): Promise<IMovie[]> => {
+  const res = await axios.get('/discover/movie', {
+    params: {
+      with_genres: genreId,
+      sort_by: 'popularity.desc',
+      page: 1,
+    },
+  });
+
   return res.data.results;
 };
 
@@ -25,7 +38,10 @@ export const getMovieDetails = async (id: string): Promise<IMovieDetails> => {
   return res.data;
 };
 
-export const getRelatedMovies = async (id: string): Promise<IMovie[]> => {
+export const getRelatedMovies = async (
+  params: DynamicRouteParams['params'],
+): Promise<IMovie[]> => {
+  const { id } = await params;
   const res = await axios.get(`/movie/${id}/recommendations`);
   return res.data.results;
 };

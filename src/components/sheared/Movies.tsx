@@ -1,18 +1,27 @@
 'use client';
-import { SEARCH_MOVIES } from '@/data/movies';
+import { IMovie } from '@/types/movie';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
-import { useRef } from 'react';
+import { use, useRef } from 'react';
 import { Button } from '../shadcn/button';
 import MovieCard from './MovieCard';
 
 type Props = {
+  limit?: number;
   title: string;
-  genreId: number;
+  genreId?: number;
   showViewAll?: boolean;
+  moviesPromise: Promise<IMovie[]>;
 };
 
-export default function Movies({ title, genreId, showViewAll = true }: Props) {
+export default function Movies({
+  limit = 7,
+  title,
+  genreId,
+  moviesPromise,
+  showViewAll = true,
+}: Props) {
+  const movies = use(moviesPromise);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: 'left' | 'right') => {
@@ -22,7 +31,7 @@ export default function Movies({ title, genreId, showViewAll = true }: Props) {
     }
   };
 
-  if (!SEARCH_MOVIES || SEARCH_MOVIES.length === 0) return null;
+  if (!movies || movies.length === 0) return null;
 
   return (
     <div className="container relative group/row">
@@ -30,7 +39,7 @@ export default function Movies({ title, genreId, showViewAll = true }: Props) {
         <h2 className="text-xl md:text-2xl font-bold text-white">{title}</h2>
         {showViewAll && genreId && (
           <Link
-            href="/"
+            href={`/movies?genre=${genreId}`}
             className="text-primary-400 hover:text-primary-300 text-sm font-medium transition-colors"
           >
             View All →
@@ -39,7 +48,6 @@ export default function Movies({ title, genreId, showViewAll = true }: Props) {
       </div>
 
       <div className="relative">
-        {/* Scroll Buttons */}
         <Button
           size="icon"
           variant="ghost"
@@ -58,19 +66,18 @@ export default function Movies({ title, genreId, showViewAll = true }: Props) {
           <ChevronRight className="w-6 h-6" />
         </Button>
 
-        {/* Movie Cards */}
         <div
           ref={scrollRef}
           style={{ scrollSnapType: 'x mandatory' }}
           className="flex gap-4 overflow-x-auto hide-scrollbar pb-4 -mx-4 px-4"
         >
-          {SEARCH_MOVIES.map((movie) => (
+          {movies?.slice(0, limit)?.map((movie) => (
             <div
               key={movie.id}
               style={{ scrollSnapAlign: 'start' }}
               className="shrink-0 w-[160px] md:w-[180px]"
             >
-              <MovieCard />
+              <MovieCard movie={movie} />
             </div>
           ))}
         </div>
