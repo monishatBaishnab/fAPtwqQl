@@ -90,3 +90,22 @@ export const getRelatedMovies = async (
     return [];
   }
 };
+
+export const searchMovies = async (query: string): Promise<IMovie[]> => {
+  try {
+    if (!query.trim()) return [];
+
+    const res = await axios.get('/search/movie', {
+      params: {
+        query,
+        page: 1,
+        include_adult: false,
+      },
+    });
+
+    return res.data.results || [];
+  } catch (error) {
+    console.error('Error searching movies:', error);
+    return [];
+  }
+};
