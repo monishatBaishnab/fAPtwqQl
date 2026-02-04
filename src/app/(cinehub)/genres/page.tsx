@@ -1,11 +1,13 @@
-import EmptyState from '@/components/sheared/EmptyState';
+import Genres from '@/components/sheared/Genres';
+import GenresSkeleton from '@/components/skeleton/GenresSkeleton';
 import { Grid3X3 } from 'lucide-react';
+import { Suspense } from 'react';
 
-const Genres = () => {
+const GenresPage = () => {
   return (
     <div className="bg-linear-to-b from-slate-800 to-slate-900 py-16">
       <div className="container">
-        <div className="flex items-center gap-4 mb-4">
+        <div className="flex items-center gap-4 mb-8">
           <div className="w-12 h-12 rounded-xl bg-primary-500/20 flex items-center justify-center">
             <Grid3X3 className="w-6 h-6 text-primary-500" />
           </div>
@@ -18,16 +20,12 @@ const Genres = () => {
             </p>
           </div>
         </div>
-        <EmptyState
-          type="genres"
-          actionHref={'/'}
-          title="No genres available"
-          actionLabel="Discover Movies"
-          description="We couldn't find any genres matching your criteria."
-        />
+        <Suspense fallback={<GenresSkeleton />}>
+          <Genres />
+        </Suspense>
       </div>
     </div>
   );
 };
 
-export default Genres;
+export default GenresPage;

@@ -1,13 +1,17 @@
-import GenreCard from '@/components/sheared/GenreCard';
+import Genres from '@/components/sheared/Genres';
 import Movies from '@/components/sheared/Movies';
-import { GENRE_DATA } from '@/data/genre';
+import GenresSkeleton from '@/components/skeleton/GenresSkeleton';
+import HeroSkeleton from '@/components/skeleton/HeroSkeleton';
 import Link from 'next/link';
+import { Suspense } from 'react';
 import Hero from './components/Hero';
 
-const Home = () => {
+const Home = async () => {
   return (
     <div className="space-y-10 pb-10">
-      <Hero />
+      <Suspense fallback={<HeroSkeleton />}>
+        <Hero />
+      </Suspense>
       <Movies title="Trending Movies" genreId={1} />
       <Movies title="Popular in Horror" genreId={2} />
       <Movies title="Popular in Drama" genreId={3} />
@@ -23,11 +27,9 @@ const Home = () => {
             </button>
           </Link>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-          {GENRE_DATA?.slice(0, 12).map((genre) => (
-            <GenreCard key={genre.id} genre={genre} />
-          ))}
-        </div>
+        <Suspense fallback={<GenresSkeleton />}>
+          <Genres />
+        </Suspense>
       </section>
     </div>
   );

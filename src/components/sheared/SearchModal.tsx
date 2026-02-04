@@ -41,7 +41,10 @@ export default function SearchModal({ open, onOpenChange }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl p-0 gap-0 bg-slate-900 border-slate-700 h-[80vh] overflow-hidden">
+      <DialogContent
+        showCloseButton={false}
+        className="max-w-[700px]! p-0 gap-0 bg-slate-900 border-slate-700 h-[80vh] overflow-hidden"
+      >
         {/* Search Input */}
         <div className="p-6 border-b border-slate-700 h-[108px]">
           <div className="relative">
