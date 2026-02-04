@@ -80,3 +80,10 @@ export interface IMovieDetails extends Omit<IMovie, 'genre_ids'> {
     crew: ICrew[];
   };
 }
+
+export interface IPaginatedResponse<T> {
+  results: T[];
+  page: number;
+  total_pages: number;
+  total_results: number;
+}

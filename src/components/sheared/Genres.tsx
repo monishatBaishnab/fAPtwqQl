@@ -17,7 +17,11 @@ const Genres = async () => {
         const Icon = config.icon;
 
         return (
-          <Link key={genre.id} href="/" className="group relative block">
+          <Link
+            key={genre.id}
+            href={`/genres/${genre.id}`}
+            className="group relative block"
+          >
             <div
               className={cn(
                 'relative h-24 md:h-28 rounded-xl overflow-hidden bg-linear-to-br shadow-lg transition-all duration-300 group-hover:scale-[1.03]',

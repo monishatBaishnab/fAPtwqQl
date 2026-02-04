@@ -6,10 +6,13 @@ import { Calendar, Clock, Heart, Star } from 'lucide-react';
 import Image from 'next/image';
 import { Badge } from '../shadcn/badge';
 import { Button } from '../shadcn/button';
+import { redirect } from 'next/navigation';
 
 const MovieDetailsContent = async ({ params }: DynamicRouteParams) => {
   const { id } = await params;
   const movie = await getMovieDetails(id);
+
+  if (!movie) return redirect('/');
 
   return (
     <>

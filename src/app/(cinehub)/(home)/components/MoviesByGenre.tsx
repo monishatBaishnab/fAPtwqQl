@@ -13,7 +13,7 @@ const MoviesByGenre = async () => {
           <Movies
             genreId={genre.id}
             title={genre.name}
-            moviesPromise={getMoviesByGenre(genre.id)}
+            moviesPromise={getMoviesByGenre({ genreId: genre.id })}
           />
         </Suspense>
       ))}

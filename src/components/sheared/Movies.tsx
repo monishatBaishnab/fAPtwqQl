@@ -1,5 +1,5 @@
 'use client';
-import { IMovie } from '@/types/movie';
+import { IMovie, IPaginatedResponse } from '@/types/movie';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { use, useRef } from 'react';
@@ -11,7 +11,7 @@ type Props = {
   title: string;
   genreId?: number;
   showViewAll?: boolean;
-  moviesPromise: Promise<IMovie[]>;
+  moviesPromise: Promise<IMovie[] | IPaginatedResponse<IMovie>>;
 };
 
 export default function Movies({
@@ -21,7 +21,10 @@ export default function Movies({
   moviesPromise,
   showViewAll = true,
 }: Props) {
-  const movies = use(moviesPromise);
+  const resolvedData = use(moviesPromise);
+  const movies = Array.isArray(resolvedData)
+    ? resolvedData
+    : resolvedData.results;
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: 'left' | 'right') => {
@@ -39,7 +42,7 @@ export default function Movies({
         <h2 className="text-xl md:text-2xl font-bold text-white">{title}</h2>
         {showViewAll && genreId && (
           <Link
-            href={`/movies?genre=${genreId}`}
+            href={`/genres/${genreId}`}
             className="text-primary-400 hover:text-primary-300 text-sm font-medium transition-colors"
           >
             View All →
