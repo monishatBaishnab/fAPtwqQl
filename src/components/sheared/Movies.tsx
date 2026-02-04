@@ -15,7 +15,7 @@ type Props = {
 };
 
 export default function Movies({
-  limit = 7,
+  limit = 5,
   title,
   genreId,
   moviesPromise,
@@ -78,7 +78,7 @@ export default function Movies({
             <div
               key={movie.id}
               style={{ scrollSnapAlign: 'start' }}
-              className="shrink-0 w-[160px] md:w-[180px]"
+              className="shrink-0 w-[160px] md:w-[235px]"
             >
               <MovieCard movie={movie} />
             </div>

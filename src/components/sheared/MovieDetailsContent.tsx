@@ -1,12 +1,13 @@
 import { TMDB_IMAGE_URL } from '@/config';
-import { cn } from '@/lib/utils';
 import { getMovieDetails } from '@/service/movie.service';
 import { DynamicRouteParams } from '@/types/global';
-import { Calendar, Clock, Heart, Star } from 'lucide-react';
+import { IMovie } from '@/types/movie';
+import { Calendar, Clock, Star } from 'lucide-react';
 import Image from 'next/image';
-import { Badge } from '../shadcn/badge';
-import { Button } from '../shadcn/button';
 import { redirect } from 'next/navigation';
+import { Badge } from '../shadcn/badge';
+import PushRecentlyView from './PushRecentlyView';
+import WatchLaterButton from './WatchLaterButton';
 
 const MovieDetailsContent = async ({ params }: DynamicRouteParams) => {
   const { id } = await params;
@@ -16,6 +17,7 @@ const MovieDetailsContent = async ({ params }: DynamicRouteParams) => {
 
   return (
     <>
+      <PushRecentlyView movie={movie as unknown as IMovie} />
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{
@@ -94,17 +96,7 @@ const MovieDetailsContent = async ({ params }: DynamicRouteParams) => {
 
             {/* Actions */}
             <div className="flex flex-wrap gap-4 justify-center md:justify-start">
-              <Button
-                className={cn(
-                  'gap-2 transition-all cursor-pointer',
-                  true
-                    ? 'bg-primary-500 hover:bg-primary-600'
-                    : 'bg-slate-700 hover:bg-slate-600',
-                )}
-              >
-                <Heart className={cn('w-5 h-5', true && 'fill-current')} />
-                {true ? 'In Watch Later' : 'Add to Watch Later'}
-              </Button>
+              <WatchLaterButton movie={movie as unknown as IMovie} />
             </div>
           </div>
         </div>

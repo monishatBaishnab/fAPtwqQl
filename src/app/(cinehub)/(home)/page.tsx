@@ -18,7 +18,7 @@ const Home = async () => {
       <Suspense fallback={<MoviesSkeleton />}>
         <Movies
           title="Top Rated"
-          genreId={1}
+          showViewAll={false}
           moviesPromise={getTopRatedMovies()}
         />
       </Suspense>

@@ -1,19 +1,35 @@
-'use client';
 import { TMDB_IMAGE_URL } from '@/config';
 import { cn } from '@/lib/utils';
 import { IMovie } from '@/types/movie';
+import { isInWatchLater, toggleWatchLater } from '@/utils/watchLater';
 import { Heart, Star } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 type Props = {
   movie: IMovie;
 };
 
 export default function MovieCard({ movie }: Props) {
-  const [isInWatchLater] = useState(false);
+  const [isAdded, setIsAdded] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+
+  useEffect(() => {
+    const checkStatus = () => {
+      setIsAdded(isInWatchLater(movie.id));
+    };
+
+    checkStatus();
+    window.addEventListener('watch_later_changed', checkStatus);
+    return () => window.removeEventListener('watch_later_changed', checkStatus);
+  }, [movie.id]);
+
+  const handleWatchLater = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleWatchLater(movie);
+  };
 
   return (
     <Link
@@ -44,10 +60,11 @@ export default function MovieCard({ movie }: Props) {
 
         {/* Watch Later Button */}
         <button
+          onClick={handleWatchLater}
           className={cn(
-            'absolute top-3 right-3 p-2 rounded-full backdrop-blur-sm transition-all duration-300',
-            isInWatchLater
-              ? 'bg-primary-500/90 text-white'
+            'cursor-pointer absolute top-3 right-3 p-2 rounded-full backdrop-blur-sm transition-all duration-300 z-10',
+            isAdded
+              ? 'bg-primary-500 text-white shadow-lg shadow-primary-500/20'
               : 'bg-black/40 text-white/70 hover:bg-black/60 hover:text-white',
           )}
         >
@@ -56,7 +73,7 @@ export default function MovieCard({ movie }: Props) {
               'w-4 h-4 transition-transform',
               isHovered && 'scale-110',
             )}
-            fill={isInWatchLater ? 'currentColor' : 'none'}
+            fill={isAdded ? 'currentColor' : 'none'}
           />
         </button>
 

@@ -8,7 +8,7 @@ export default function MoviesSkeleton() {
 
       <div className="flex gap-4 overflow-x-hidden pb-4 px-4">
         {[...Array(6)].map((_, i) => (
-          <div key={i} className="shrink-0 w-[160px] md:w-[180px]">
+          <div key={i} className="shrink-0 w-[160px] md:w-[235px]">
             <div className="aspect-2/3 w-full rounded-xl bg-slate-800/50 animate-pulse" />
             <div className="mt-2 space-y-2">
               <div className="h-4 w-3/4 bg-slate-800/50 rounded animate-pulse" />
